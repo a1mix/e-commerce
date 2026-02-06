@@ -1,0 +1,4 @@
+framework:
+  lock:
+    resources:
+      redis: '%env(REDIS_URL)%'

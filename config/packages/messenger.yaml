@@ -1,0 +1,16 @@
+framework:
+    messenger:
+        default_bus: command.bus
+        buses:
+            command.bus: ~
+            query.bus: ~
+            event.bus:
+                default_middleware: allow_no_handlers
+
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+
+        routing:
+            'App\Shared\Domain\Event\DomainEvent': async
+

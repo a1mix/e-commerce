@@ -1,0 +1,8 @@
+doctrine:
+    dbal:
+        # Use in-memory SQLite for faster tests (optional)
+        # url: 'sqlite:///:memory:'
+        # Or use test PostgreSQL database
+        url: '%env(resolve:DATABASE_URL)%'
+        charset: UTF8
+        server_version: '16'

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    _instanceof:
+        App\Shared\Application\Bus\CommandHandler:
+            tags: ['messenger.message_handler']
+        App\Shared\Application\Bus\QueryHandler:
+            tags: ['messenger.message_handler']
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/**/Infrastructure/API/Symfony/Controller/'
+
+    App\Catalog\Infrastructure\API\Symfony\Controller\:
+        resource: '../src/Catalog/Infrastructure/API/Symfony/Controller/'
+        tags: ['controller.service_arguments']
+
+    App\Order\Infrastructure\API\Symfony\Controller\:
+        resource: '../src/Order/Infrastructure/API/Symfony/Controller/'
+        tags: ['controller.service_arguments']
+
+    App\User\Infrastructure\API\Symfony\Controller\:
+        resource: '../src/User/Infrastructure/API/Symfony/Controller/'
+        tags: ['controller.service_arguments']
+
+    App\User\Domain\Repository\UserRepositoryInterface: '@App\User\Infrastructure\Persistence\DoctrineUserRepository'
+    App\Order\Domain\Repository\OrderRepositoryInterface: '@App\Order\Infrastructure\Persistence\DoctrineOrderRepository'
+    App\Catalog\Domain\Repository\ProductRepositoryInterface: '@App\Catalog\Infrastructure\Persistence\DoctrineProductRepository'
+
+    App\Shared\Application\Bus\CommandBusInterface: '@App\Shared\Infrastructure\Bus\SymfonyMessengerCommandBus'
+    App\Shared\Application\Bus\QueryBusInterface: '@App\Shared\Infrastructure\Bus\SymfonyMessengerQueryBus'
+    App\Shared\Domain\Bus\Event\DomainEventPublisherInterface: '@App\Shared\Infrastructure\Event\MessengerDomainEventPublisher'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

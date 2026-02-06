@@ -1,0 +1,16 @@
+services:
+    Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface:
+        alias: security.user_password_hasher
+        public: true
+
+    App\Order\Domain\Repository\OrderRepositoryInterface:
+        alias: App\Order\Infrastructure\Persistence\DoctrineOrderRepository
+        public: true
+
+    App\User\Domain\Repository\UserRepositoryInterface:
+        alias: App\User\Infrastructure\Persistence\DoctrineUserRepository
+        public: true
+
+    App\Catalog\Domain\Repository\ProductRepositoryInterface:
+        alias: App\Catalog\Infrastructure\Persistence\DoctrineProductRepository
+        public: true

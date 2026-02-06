@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Catalog\Domain\Repository;
+
+use App\Catalog\Domain\Entity\Product;
+
+interface ProductRepositoryInterface
+{
+    /**
+     * @return Product[]
+     */
+    public function findActiveByCategory(?string $category, int $limit, int $offset): array;
+}
