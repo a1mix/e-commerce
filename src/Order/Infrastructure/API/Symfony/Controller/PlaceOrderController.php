@@ -3,10 +3,13 @@
 namespace App\Order\Infrastructure\API\Symfony\Controller;
 
 use App\Order\Application\Command\PlaceOrderCommand;
+use App\Order\Domain\ValueObject\OrderId;
 use App\Shared\Application\Bus\CommandBusInterface;
+use App\User\Domain\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -49,17 +52,34 @@ final class PlaceOrderController extends AbstractController
         }
 
         $user = $this->getUser();
-        if (!$user) {
+        if (!$user instanceof User || null === $user->getId()) {
             return new JsonResponse(['error' => 'Unauthorized'], JsonResponse::HTTP_UNAUTHORIZED);
         }
 
-        $this->commandBus->dispatch(
-            new PlaceOrderCommand(
-                $user->getId(),
-                $payload['items'],
-            )
-        );
+        $orderId = OrderId::generate();
 
-        return new JsonResponse(status: JsonResponse::HTTP_CREATED);
+        try {
+            $this->commandBus->dispatch(
+                new PlaceOrderCommand(
+                    $orderId->value(),
+                    $user->getId(),
+                    $payload['items'],
+                )
+            );
+        } catch (HandlerFailedException $e) {
+            $previous = $e->getPrevious();
+            if ($previous instanceof \DomainException) {
+                return new JsonResponse(['error' => $previous->getMessage()], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
+            }
+
+            throw $e;
+        } catch (\DomainException $e) {
+            return new JsonResponse(['error' => $e->getMessage()], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        return new JsonResponse(
+            ['orderId' => $orderId->value()],
+            JsonResponse::HTTP_CREATED
+        );
     }
 }

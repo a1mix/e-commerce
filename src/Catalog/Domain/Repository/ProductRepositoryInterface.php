@@ -10,4 +10,6 @@ interface ProductRepositoryInterface
      * @return Product[]
      */
     public function findActiveByCategory(?string $category, int $limit, int $offset): array;
+
+    public function findActiveById(int $id): ?Product;
 }

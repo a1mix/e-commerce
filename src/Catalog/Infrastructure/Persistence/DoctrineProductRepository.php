@@ -32,4 +32,19 @@ final class DoctrineProductRepository implements ProductRepositoryInterface
 
         return $qb->getQuery()->getResult();
     }
+
+    public function findActiveById(int $id): ?Product
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('p')
+            ->from(Product::class, 'p')
+            ->where('p.id = :id')
+            ->andWhere('p.status = :status')
+            ->setParameter('id', $id)
+            ->setParameter('status', 'active')
+            ->setMaxResults(1)
+        ;
+
+        return $qb->getQuery()->getOneOrNullResult();
+    }
 }

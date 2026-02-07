@@ -32,14 +32,29 @@ class Product
     #[ORM\Column(type: 'string', length: 32)]
     private string $status;
 
-    public function __construct(string $name, string $sku, string $category, Money $price, string $status = 'active')
+    #[ORM\Column(type: 'integer', options: ['default' => 0])]
+    private int $stockQuantity;
+
+    public function __construct(
+        string $name,
+        string $sku,
+        string $category,
+        Money $price,
+        string $status = 'active',
+        int $stockQuantity = 0
+    )
     {
+        if ($stockQuantity < 0) {
+            throw new \InvalidArgumentException('Stock quantity cannot be negative.');
+        }
+
         $this->name = $name;
         $this->sku = $sku;
         $this->category = $category;
         $this->priceAmount = $price->amount();
         $this->currency = $price->currency();
         $this->status = $status;
+        $this->stockQuantity = $stockQuantity;
     }
 
     public function getName(): string
@@ -70,5 +85,28 @@ class Product
     public function status(): string
     {
         return $this->status;
+    }
+
+    public function stockQuantity(): int
+    {
+        return $this->stockQuantity;
+    }
+
+    public function hasAvailableStock(int $quantity): bool
+    {
+        if ($quantity <= 0) {
+            throw new \InvalidArgumentException('Quantity must be positive.');
+        }
+
+        return $this->stockQuantity >= $quantity;
+    }
+
+    public function reserveStock(int $quantity): void
+    {
+        if (!$this->hasAvailableStock($quantity)) {
+            throw new \DomainException('Insufficient stock.');
+        }
+
+        $this->stockQuantity -= $quantity;
     }
 }
