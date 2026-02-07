@@ -7,9 +7,8 @@ services:
       dockerfile: docker/php/Dockerfile
     container_name: ecommerce-php
     restart: unless-stopped
-    environment:
-      APP_ENV: dev
-      PHP_MEMORY_LIMIT: 512M
+    env_file:
+      - .env.docker
     volumes:
       - ./:/var/www/html:cached
     depends_on:
@@ -33,10 +32,8 @@ services:
     image: postgres:16-alpine
     container_name: ecommerce-postgres
     restart: unless-stopped
-    environment:
-      POSTGRES_DB: app
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
+    env_file:
+      - .env.docker
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -56,10 +53,8 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
-    environment:
-      RABBITMQ_DEFAULT_USER: app
-      RABBITMQ_DEFAULT_PASS: app
+    env_file:
+      - .env.docker
 
 volumes:
   postgres_data:
-
