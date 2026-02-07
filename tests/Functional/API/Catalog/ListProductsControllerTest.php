@@ -6,15 +6,12 @@ use App\Catalog\Domain\Entity\Product;
 use App\Catalog\Domain\Repository\ProductRepositoryInterface;
 use App\Shared\Domain\ValueObject\Money;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class ListProductsControllerTest extends WebTestCase
 {
     private KernelBrowser $client;

@@ -5,13 +5,10 @@ namespace App\Tests\Integration\User\Infrastructure\Persistence;
 use App\Tests\Builder\User\UserBuilder;
 use App\User\Domain\Repository\UserRepositoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class DoctrineUserRepositoryTest extends KernelTestCase
 {
     private UserRepositoryInterface $repository;

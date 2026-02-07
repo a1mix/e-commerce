@@ -1,4 +1,3 @@
 gesdinet_jwt_refresh_token:
     refresh_token_class: App\User\Infrastructure\Security\RefreshToken
     ttl: 2592000
-    firewall: api

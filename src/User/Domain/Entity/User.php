@@ -74,6 +74,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->password = $hashedPassword;
     }
 
+    #[\Deprecated('Empty by design; credentials are not stored on the user.')]
     public function eraseCredentials(): void
     {
         // no-op

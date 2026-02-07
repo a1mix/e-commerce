@@ -6,13 +6,10 @@ use App\Order\Domain\Repository\OrderRepositoryInterface;
 use App\Order\Domain\ValueObject\OrderId;
 use App\Tests\Builder\Order\OrderBuilder;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class DoctrineOrderRepositoryTest extends KernelTestCase
 {
     private OrderRepositoryInterface $repository;

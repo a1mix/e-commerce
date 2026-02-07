@@ -3,13 +3,10 @@
 namespace App\Tests\Unit\Shared\Domain\ValueObject;
 
 use App\Shared\Domain\ValueObject\Money;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class MoneyTest extends TestCase
 {
     public function testCanCreateMoneyFromFloat(): void

@@ -5,16 +5,13 @@ namespace App\Tests\Functional\API\Auth;
 use App\User\Domain\Entity\User;
 use App\User\Domain\Repository\UserRepositoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class AuthFlowTest extends WebTestCase
 {
     private KernelBrowser $client;

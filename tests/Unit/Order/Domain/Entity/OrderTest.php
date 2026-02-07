@@ -8,13 +8,10 @@ use App\Order\Domain\ValueObject\OrderId;
 use App\Order\Domain\ValueObject\OrderLine;
 use App\Order\Domain\ValueObject\OrderLineCollection;
 use App\Shared\Domain\ValueObject\Money;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class OrderTest extends TestCase
 {
     public function testPlaceOrderCreatesOrderWithCorrectData(): void

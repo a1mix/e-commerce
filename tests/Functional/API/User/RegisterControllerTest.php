@@ -4,15 +4,12 @@ namespace App\Tests\Functional\API\User;
 
 use App\User\Domain\Repository\UserRepositoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class RegisterControllerTest extends WebTestCase
 {
     private KernelBrowser $client;

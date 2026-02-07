@@ -5,16 +5,13 @@ namespace App\Tests\Functional\API\Order;
 use App\User\Domain\Entity\User;
 use App\User\Domain\Repository\UserRepositoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 final class PlaceOrderControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
@@ -26,6 +23,7 @@ final class PlaceOrderControllerTest extends WebTestCase
     {
         self::ensureKernelShutdown();
         $this->client = self::createClient();
+        $this->client->disableReboot();
         $container = self::getContainer();
 
         $this->em = $container->get(EntityManagerInterface::class);
@@ -72,7 +70,6 @@ final class PlaceOrderControllerTest extends WebTestCase
 
     public function testPlaceOrderWithValidData(): void
     {
-        // Login first to get JWT token
         $this->client->request(
             'POST',
             '/api/v1/auth/login',
@@ -85,8 +82,10 @@ final class PlaceOrderControllerTest extends WebTestCase
             ])
         );
 
-        // Note: In real implementation, extract JWT token from response
-        // For now, we'll test the endpoint structure
+        $this->assertEquals(Response::HTTP_OK, $this->client->getResponse()->getStatusCode());
+        $loginData = json_decode($this->client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertArrayHasKey('token', $loginData);
+        $this->assertNotEmpty($loginData['token']);
 
         $payload = [
             'items' => [
@@ -95,9 +94,19 @@ final class PlaceOrderControllerTest extends WebTestCase
             ],
         ];
 
-        // This test would need proper JWT authentication setup
-        // Skipping for now as it requires LexikJWT bundle configuration
-        $this->markTestSkipped('Requires JWT authentication setup');
+        $this->client->request(
+            'POST',
+            '/api/v1/orders',
+            [],
+            [],
+            [
+                'CONTENT_TYPE' => 'application/json',
+                'HTTP_Authorization' => 'Bearer '.$loginData['token'],
+            ],
+            json_encode($payload)
+        );
+
+        $this->assertEquals(Response::HTTP_CREATED, $this->client->getResponse()->getStatusCode());
     }
 
     public function testPlaceOrderWithInvalidItems(): void
