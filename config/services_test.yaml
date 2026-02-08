@@ -14,3 +14,7 @@ services:
     App\Catalog\Domain\Repository\ProductRepositoryInterface:
         alias: App\Catalog\Infrastructure\Persistence\DoctrineProductRepository
         public: true
+
+    App\Cart\Domain\Repository\CartRepositoryInterface:
+        alias: App\Cart\Infrastructure\Persistence\DoctrineCartRepository
+        public: true

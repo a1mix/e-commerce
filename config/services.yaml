@@ -36,12 +36,17 @@ services:
         resource: '../src/Order/Infrastructure/API/Symfony/Controller/'
         tags: ['controller.service_arguments']
 
+    App\Cart\Infrastructure\API\Symfony\Controller\:
+        resource: '../src/Cart/Infrastructure/API/Symfony/Controller/'
+        tags: ['controller.service_arguments']
+
     App\User\Infrastructure\API\Symfony\Controller\:
         resource: '../src/User/Infrastructure/API/Symfony/Controller/'
         tags: ['controller.service_arguments']
 
     App\User\Domain\Repository\UserRepositoryInterface: '@App\User\Infrastructure\Persistence\DoctrineUserRepository'
     App\Order\Domain\Repository\OrderRepositoryInterface: '@App\Order\Infrastructure\Persistence\DoctrineOrderRepository'
+    App\Cart\Domain\Repository\CartRepositoryInterface: '@App\Cart\Infrastructure\Persistence\DoctrineCartRepository'
     App\Catalog\Domain\Repository\ProductRepositoryInterface: '@App\Catalog\Infrastructure\Persistence\DoctrineProductRepository'
 
     App\Shared\Application\Bus\CommandBusInterface: '@App\Shared\Infrastructure\Bus\SymfonyMessengerCommandBus'
